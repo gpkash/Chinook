@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Removed
 
 ### Fixed
+- Site list now loads from `/today/citypage_weather/xml/siteList.xml`; Environment Canada moved it and the old path returns 403.
 
 ### Security
 

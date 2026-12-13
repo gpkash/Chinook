@@ -19,7 +19,7 @@ private func ecTransport() throws -> FakeTransport {
     transport.stub("\(base)/AB/20/\(edmontonFiles.fr)", body: try fixtureString("citypage-edmonton-fr.xml"))
     transport.stub("\(base)/MB/20/\(winnipegFiles.en)", body: try fixtureString("citypage-winnipeg-en.xml"))
     transport.stub("\(base)/MB/20/\(winnipegFiles.fr)", body: try fixtureString("citypage-winnipeg-en.xml"))
-    transport.stub("\(base)/siteList.xml", body: try fixtureString("sitelist.xml"))
+    transport.stub("\(base)/xml/siteList.xml", body: try fixtureString("sitelist.xml"))
     return transport
 }
 
