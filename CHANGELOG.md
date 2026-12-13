@@ -14,9 +14,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Removed
 
 ### Fixed
-- Site list now loads from `/today/citypage_weather/xml/siteList.xml`; Environment Canada moved it and the old path returns 403.
 
 ### Security
+
+## [1.2.1] - 2026-12-13
+Environment Canada moved the site list, which left the site picker empty.
+
+### Fixed
+- Site list now loads from `/today/citypage_weather/xml/siteList.xml`; Environment Canada moved it and the old path returns 403.
 
 ## [1.2.0] - 2026-11-06
 How a calendar month went at a site's station, next to the 1981–2010 normals. Nothing here changes existing behaviour.
