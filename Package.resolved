@@ -1,13 +1,13 @@
 {
-  "originHash" : "0ce4082f6004139f57056637642299984e8b28a5a8f6aa600ba5e83ffcb6743f",
+  "originHash" : "8cd90f17d10e7390e35e1bcd1234151f62ff08e70851a30d0ff4e5aeeb7b559f",
   "pins" : [
     {
       "identity" : "xmlcoder",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/CoreOffice/XMLCoder.git",
       "state" : {
-        "revision" : "b1e944cbd0ef33787b13f639a5418d55b3bed501",
-        "version" : "0.17.1"
+        "revision" : "42f62383dbcd074440cb1f6a750b9c02df9e7325",
+        "version" : "0.18.2"
       }
     }
   ],
