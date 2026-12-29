@@ -5,7 +5,10 @@
 //  Created by Gary Kash on 2020-12-21.
 //
 
+#if canImport(CoreGraphics)
 import CoreGraphics
+#endif
+#if canImport(CoreGraphics)
 import Foundation
 
 public extension AlertArea {
@@ -42,3 +45,30 @@ public extension AlertArea {
         return cgPath.contains(point)
     }
 }
+
+#endif
+
+#if !canImport(CoreGraphics)
+import Foundation
+
+public extension AlertArea {
+    func inEffectFor(siteData: SiteData) -> Bool {
+        guard let point = siteData.point else { return false }
+        let vertices = polygon.components(separatedBy: " ").compactMap { pair -> CGPoint? in
+            let latLon = pair.components(separatedBy: ",")
+            guard latLon.count == 2, let latitude = Double(latLon[0]), let longitude = Double(latLon[1]) else { return nil }
+            return CGPoint(latitude: latitude, longitude: longitude)
+        }
+        guard var previous = vertices.last else { return false }
+        var inside = false
+        for vertex in vertices {
+            if (vertex.y > point.y) != (previous.y > point.y),
+               point.x < (previous.x - vertex.x) * (point.y - vertex.y) / (previous.y - vertex.y) + vertex.x {
+                inside.toggle()
+            }
+            previous = vertex
+        }
+        return inside
+    }
+}
+#endif
