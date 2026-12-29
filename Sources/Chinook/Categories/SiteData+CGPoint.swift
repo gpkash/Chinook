@@ -22,7 +22,7 @@ extension SiteData {
 }
 
 extension CGPoint {
-    /// From EC's coordinate strings, e.g. `"49.91N"` and `"97.24W"`.
+    /// From EC's coordinate strings, e.g. `"49.91N"` and `"97.24W"`. French files write west as `O` (ouest).
     init?(ecLatitude latitudeText: String, longitude longitudeText: String) {
         let latitudeString = latitudeText.uppercased()
             .replacingOccurrences(of: "N", with: "")
@@ -31,6 +31,7 @@ extension CGPoint {
         let longitudeString = longitudeText.uppercased()
             .replacingOccurrences(of: "E", with: "")
             .replacingOccurrences(of: "W", with: "")
+            .replacingOccurrences(of: "O", with: "")
 
         guard var latitude = Double(latitudeString), var longitude = Double(longitudeString) else { return nil }
 
@@ -38,7 +39,7 @@ extension CGPoint {
             latitude = -latitude
         }
 
-        if longitudeText.uppercased().contains("W") {
+        if longitudeText.uppercased().contains(where: { $0 == "W" || $0 == "O" }) {
             longitude = -longitude
         }
 

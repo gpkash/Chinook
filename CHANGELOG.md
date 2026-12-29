@@ -17,6 +17,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Security
 
+## [1.2.2] - 2026-12-28
+French sites showed no warnings or advisories.
+
+### Fixed
+- Coordinates in Environment Canada's French files now parse: they write west longitude as `O` (ouest), so `SiteData` had no position and no alert area matched it. The same applies to the observing station's position.
+
 ## [1.2.1] - 2026-12-13
 Environment Canada moved the site list, which left the site picker empty.
 

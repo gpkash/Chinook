@@ -215,3 +215,31 @@ private let yellowknife = (latitude: "62.45N", longitude: "114.37W")
         #expect(!area.cgPath.contains(.zero))
     }
 }
+
+// Environment Canada's French files write west longitude as "O" (ouest).
+@Suite struct FrenchCoordinateTests {
+    @Test func ouestIsTheSameAsWest() throws {
+        let french = try siteData(latitude: "46.09N", longitude: "64.79O")
+        let english = try siteData(latitude: "46.09N", longitude: "64.79W")
+
+        #expect(french.point == CGPoint(x: -64.79, y: 46.09))
+        #expect(french.point == english.point)
+    }
+
+    @Test func frenchCitypageHasTheSamePointsAsEnglish() throws {
+        let french = try SiteData.decode(fromXML: fixture("citypage-edmonton-fr.xml"))
+        let english = try SiteData.decode(fromXML: fixture("citypage-edmonton-en.xml"))
+
+        #expect(french.point != nil)
+        #expect(french.point == english.point)
+        #expect(french.observationPoint != nil)
+        #expect(french.observationPoint == english.observationPoint)
+    }
+
+    @Test func frenchSiteGetsTheAdvisoriesCoveringIt() throws {
+        let advisories = Advisory.advisories(from: [try alert("alert-freezing-rain-3.cap")], language: .french, now: utc(hour: 21))
+
+        #expect(!advisories.inEffectFor(siteData: try siteData(latitude: fortSimpson.latitude, longitude: "121.35O")).isEmpty)
+        #expect(advisories.inEffectFor(siteData: try siteData(latitude: yellowknife.latitude, longitude: "114.37O")).isEmpty)
+    }
+}
