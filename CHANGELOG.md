@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Removed
 
 ### Fixed
+- Loading the site list no longer needs the main actor, so it works where nothing services the main queue, such as inside an Android app.
 
 ### Security
 
