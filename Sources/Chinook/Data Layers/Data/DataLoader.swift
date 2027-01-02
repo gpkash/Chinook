@@ -6,6 +6,9 @@
 //
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 public enum DataLoaderStrategy: Sendable {
     /// Only attempt loading an asset from the cache.

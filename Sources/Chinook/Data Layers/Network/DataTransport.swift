@@ -4,6 +4,9 @@
 //
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// The seam between the loading module and the network.
 ///
@@ -11,6 +14,14 @@ import Foundation
 protocol DataTransport: Sendable {
     func data(from url: URL) async throws -> (Data, URLResponse)
 }
+
+#if os(Android)
+/// Lets an Android app make Chinook's requests with Android's own networking. Foundation's stalls on devices with
+/// a Linux 3.18 kernel, which covers many phones and TVs from before 2019. Set it before the first request.
+public enum AndroidNetworking {
+    nonisolated(unsafe) public static var fetch: (@Sendable (URL) async throws -> (Data, HTTPURLResponse))?
+}
+#endif
 
 struct URLSessionTransport: DataTransport {
     private let session: URLSession
@@ -29,7 +40,11 @@ struct URLSessionTransport: DataTransport {
     }
 
     func data(from url: URL) async throws -> (Data, URLResponse) {
-        try await session.data(from: url)
+        #if os(Android)
+        if let fetch = AndroidNetworking.fetch { return try await fetch(url) }
+        #endif
+
+        return try await session.data(from: url)
     }
 }
 

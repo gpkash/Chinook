@@ -8,5 +8,5 @@
 import Foundation
 
 extension Endpoint {
-    @MainActor public static let citypageWeatherSiteList = Endpoint(host: .datamart, path: "/today/citypage_weather/xml/siteList.xml")
+    public static let citypageWeatherSiteList = Endpoint(host: .datamart, path: "/today/citypage_weather/xml/siteList.xml")
 }
